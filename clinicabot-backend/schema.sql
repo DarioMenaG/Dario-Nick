@@ -11,9 +11,8 @@
 --   4. messages   - Log of all WhatsApp/email messages sent and received
 -- ============================================================
 
--- Enable the uuid-ossp extension for generating UUIDs
--- (Supabase usually has this enabled already, but just in case)
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-- gen_random_uuid() is built into Postgres 13+ (which Supabase uses),
+-- so no extension needed for UUID generation.
 
 -- ============================================================
 -- 1. CLINICS TABLE
@@ -21,7 +20,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- Each row = one medical clinic that uses ClinicaBot.
 -- A clinic has a name, WhatsApp number, and subscription info.
 CREATE TABLE clinics (
-    id              UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name            TEXT NOT NULL,
     phone           TEXT,                    -- Clinic's WhatsApp number
     language        TEXT DEFAULT 'en',       -- Default language: 'en' or 'es'
@@ -37,7 +36,7 @@ CREATE TABLE clinics (
 -- Each row = one patient. Patients belong to a clinic.
 -- They can be contacted via WhatsApp, email, or both.
 CREATE TABLE patients (
-    id                  UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     clinic_id           UUID NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
     name                TEXT NOT NULL,
     phone               TEXT,               -- WhatsApp number with country code (e.g., +5216641234567)
@@ -53,7 +52,7 @@ CREATE TABLE patients (
 -- Each row = one scheduled appointment between a patient and clinic.
 -- The status tracks where the appointment is in its lifecycle.
 CREATE TABLE appointments (
-    id                UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     clinic_id         UUID NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
     patient_id        UUID NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
     datetime          TIMESTAMPTZ NOT NULL,  -- When the appointment is scheduled
@@ -72,7 +71,7 @@ CREATE TABLE appointments (
 -- Logs every message sent to or received from patients.
 -- Useful for debugging, auditing, and building conversation history.
 CREATE TABLE messages (
-    id                   UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id                   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     appointment_id       UUID REFERENCES appointments(id) ON DELETE SET NULL,
     patient_id           UUID NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
     channel              TEXT NOT NULL,      -- 'whatsapp' or 'email'
