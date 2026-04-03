@@ -283,6 +283,66 @@ Before we start coding, you'll need to create accounts for:
 
 ---
 
-## Data Privacy Note
+## Data Privacy & Regulatory Compliance
 
-Per the PDF: Mexico's NOM-024-SSA3 applies. **Do not store clinical/medical data** — only scheduling info (name, phone, appointment date/time). No diagnosis, treatment details, or medical history.
+### What applies
+
+The primary law is **Mexico's LFPDPPP** (Federal Law on the Protection of Personal Data Held by Private Parties, updated March 2025). Even though ClinicaBot only stores names, phone numbers, and appointment times, this data is collected in a healthcare context — which makes it **sensitive personal data** under the LFPDPPP, requiring the highest level of protection.
+
+### What does NOT apply
+
+| Regulation | Why |
+|---|---|
+| NOM-024-SSA3 | Only for electronic medical record systems — not scheduling software |
+| NOM-004-SSA3 | Only for clinical records (patient charts) — clinics must comply, not ClinicaBot |
+| COFEPRIS registration | Only for "Software as a Medical Device" that diagnoses/monitors — not appointment reminders |
+| HIPAA | Only for US-based healthcare entities — Tijuana clinics aren't covered (unless they have a formal relationship with a US healthcare organization) |
+
+### Important rules
+
+- **Do not store clinical/medical data** — only scheduling info (name, phone, appointment date/time). No diagnosis, treatment details, or medical history.
+- **Notes field risk**: Clinic staff must not enter medical details in the notes field (e.g., "root canal for abscess"). Keep it to procedure type only.
+- **International data transfers**: Since Supabase stores data on US servers, patients must be informed and consent to this in the privacy notice.
+- **Penalties**: Fines range from ~$565 to ~$1.8M USD and **double** for sensitive data violations. Severe violations can carry 3 months to 5 years imprisonment.
+
+---
+
+### Phase 7: LFPDPPP Compliance (Pre-Launch Requirement)
+**What**: Build the privacy and consent features required by Mexican law before onboarding real clinics.
+
+1. **Privacy notice template** (bilingual English/Spanish):
+   - What data is collected and why
+   - That data is stored on servers outside Mexico (Supabase)
+   - How patients can exercise their ARCO rights
+   - Contact info for the data controller (the clinic)
+   - Each clinic customizes and displays this to their patients
+
+2. **Patient consent mechanism**:
+   - Consent checkbox or signature when a patient is first entered into the system
+   - Must be explicit opt-in (silence ≠ consent for sensitive data)
+   - Record when and how consent was given
+
+3. **ARCO rights support** (Access, Rectify, Cancel, Oppose):
+   - Patients can request to see all their data (20 business day response deadline)
+   - Patients can request correction of inaccurate data
+   - Patients can request permanent deletion of their data
+   - Patients can object to processing
+   - Build "export patient data" and "delete patient" features in dashboard
+
+4. **Data processor agreement (DPA) template**:
+   - Written contract between ClinicaBot and each clinic
+   - Defines who is the data controller (clinic) vs processor (ClinicaBot)
+   - Specifies that ClinicaBot acts only per clinic's instructions
+   - Requires data deletion when relationship ends
+
+5. **Breach notification procedure**:
+   - Document incident response plan
+   - If data is exposed, affected patients must be notified
+   - Build admin notification system for security incidents
+
+6. **Data retention policy**:
+   - Define retention period (e.g., 2 years after last appointment)
+   - Auto-delete or archive data after retention period
+   - Document the policy in privacy notice
+
+**Deliverable**: Privacy notice template, consent flow in the app, ARCO rights features, DPA template. Consult a Mexican data privacy attorney to review all templates before launch.
