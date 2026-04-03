@@ -3,9 +3,10 @@
 /**
  * Patients Page — Shows all patients registered at the clinic.
  *
- * Displays a table with patient name, phone, email, preferred
- * contact method, and language. Clinic staff can see all their
- * patients at a glance.
+ * Redesigned with Crosspoint visual language:
+ * - Teal accents and eyebrow labels
+ * - Clean table with mono headers
+ * - Pill-shaped badges
  */
 
 import { useEffect, useState } from "react";
@@ -26,13 +27,13 @@ const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 
 function PreferenceBadge({ preference }: { preference: string }) {
   const styles: Record<string, string> = {
-    whatsapp: "bg-green-600/20 text-green-400 border-green-600/30",
-    email: "bg-blue-600/20 text-blue-400 border-blue-600/30",
-    both: "bg-purple-600/20 text-purple-400 border-purple-600/30",
+    whatsapp: "bg-[#D6EDD3] text-[#004940] border-[#004940]/20",
+    email: "bg-blue-50 text-blue-700 border-blue-200",
+    both: "bg-purple-50 text-purple-700 border-purple-200",
   };
 
   return (
-    <Badge variant="outline" className={styles[preference] || ""}>
+    <Badge variant="outline" className={`font-mono text-xs uppercase tracking-wide ${styles[preference] || ""}`}>
       {preference}
     </Badge>
   );
@@ -53,15 +54,21 @@ export default function PatientsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Patients</h2>
-        <p className="text-muted-foreground">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-2">
+          /// Patient Records
+        </p>
+        <h2 className="text-3xl font-normal tracking-tight">Patients</h2>
+        <p className="text-muted-foreground mt-1">
           All patients registered at your clinic ({patients.length}).
         </p>
       </div>
 
-      <Card>
+      <Card className="border border-border/50 shadow-sm">
         <CardHeader>
-          <CardTitle>Patient List</CardTitle>
+          <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-1">
+            /// Directory
+          </p>
+          <CardTitle className="text-xl font-normal">Patient List</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -71,7 +78,7 @@ export default function PatientsPage() {
               ))}
             </div>
           ) : error ? (
-            <p className="text-sm text-red-400 py-4">
+            <p className="text-sm text-destructive py-4">
               Could not load patients: {error}
             </p>
           ) : patients.length === 0 ? (
@@ -82,17 +89,17 @@ export default function PatientsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Phone</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Preference</TableHead>
-                  <TableHead>Language</TableHead>
-                  <TableHead>Added</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Name</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Phone</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Email</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Preference</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Language</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Added</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {patients.map((p) => (
-                  <TableRow key={p.id}>
+                  <TableRow key={p.id} className="border-b border-border/30">
                     <TableCell className="font-medium">{p.name}</TableCell>
                     <TableCell className="text-sm font-mono text-muted-foreground">
                       {p.phone || "-"}
@@ -104,7 +111,7 @@ export default function PatientsPage() {
                       <PreferenceBadge preference={p.contact_preference} />
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">
+                      <Badge variant="outline" className="font-mono text-xs">
                         {p.language === "es" ? "Espanol" : "English"}
                       </Badge>
                     </TableCell>

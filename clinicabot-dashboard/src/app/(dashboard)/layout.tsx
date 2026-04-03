@@ -3,14 +3,15 @@
 /**
  * Dashboard Layout — wraps all dashboard pages with a sidebar navigation.
  *
- * This is a "layout" in Next.js — it stays mounted when you navigate
- * between pages inside /dashboard, /appointments, /patients.
- * Only the {children} part swaps out.
+ * Redesigned with the Crosspoint visual language:
+ * - Dark teal (#004940) sidebar
+ * - IBM Plex Mono for nav labels (uppercase, tracked)
+ * - Poppins for headings
+ * - Pill-shaped active indicators
  */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Separator } from "@/components/ui/separator";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: "📊" },
@@ -28,20 +29,43 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen">
-      {/* Sidebar */}
-      <aside className="w-64 border-r border-border bg-card flex flex-col">
+      {/* Sidebar — dark teal, Crosspoint-style */}
+      <aside className="w-72 bg-[#004940] flex flex-col text-white">
         {/* Logo / Brand */}
-        <div className="p-6">
-          <h1 className="text-xl font-bold tracking-tight">ClinicaBot</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Appointment Manager
-          </p>
+        <div className="p-6 pb-4">
+          <div className="flex items-center gap-3">
+            {/* Starburst-inspired icon */}
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-lg font-semibold tracking-tight font-sans">
+                ClinicaBot
+              </h1>
+              <p className="text-xs font-mono uppercase tracking-wider text-white/60">
+                Appointment Manager
+              </p>
+            </div>
+          </div>
         </div>
 
-        <Separator />
+        {/* Divider */}
+        <div className="mx-4 border-t border-white/15" />
+
+        {/* Section label */}
+        <div className="px-6 pt-6 pb-2">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[1.44px] text-white/40">
+            /// Navigation
+          </span>
+        </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 px-4 space-y-1">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -51,31 +75,32 @@ export default function DashboardLayout({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-mono uppercase tracking-wide transition-all duration-200 ${
                   isActive
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    ? "bg-[#D6EDD3] text-[#004940] font-semibold"
+                    : "text-white/70 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <span>{item.icon}</span>
+                <span className="text-base">{item.icon}</span>
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <Separator />
+        {/* Divider */}
+        <div className="mx-4 border-t border-white/15" />
 
         {/* Footer */}
-        <div className="p-4">
-          <p className="text-xs text-muted-foreground">
+        <div className="p-4 px-6">
+          <p className="text-[11px] font-mono uppercase tracking-[1.44px] text-white/40">
             Demo Clinic (trial)
           </p>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-8 overflow-auto">{children}</main>
+      <main className="flex-1 p-8 overflow-auto bg-background">{children}</main>
     </div>
   );
 }

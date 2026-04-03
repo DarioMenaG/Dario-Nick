@@ -3,13 +3,10 @@
 /**
  * Dashboard Page — Shows today's appointments at a glance.
  *
- * This is the main page clinics see when they log in.
- * It shows:
- * 1. Summary cards (total today, confirmed, pending, no-shows)
- * 2. Today's appointment list with color-coded status
- *
- * "use client" means this runs in the browser (not on the server).
- * We need this because we use useState/useEffect to fetch data.
+ * Redesigned with Crosspoint visual language:
+ * - Teal stat cards with IBM Plex Mono labels
+ * - Clean table with subtle dividers
+ * - Eyebrow labels with /// prefix
  */
 
 import { useEffect, useState } from "react";
@@ -32,16 +29,16 @@ const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 /** Map appointment status to a colored badge */
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    confirmed: "bg-green-600/20 text-green-400 border-green-600/30",
-    scheduled: "bg-yellow-600/20 text-yellow-400 border-yellow-600/30",
-    rescheduled: "bg-blue-600/20 text-blue-400 border-blue-600/30",
-    cancelled: "bg-red-600/20 text-red-400 border-red-600/30",
-    no_show: "bg-red-600/20 text-red-400 border-red-600/30",
+    confirmed: "bg-[#D6EDD3] text-[#004940] border-[#004940]/20",
+    scheduled: "bg-yellow-50 text-yellow-700 border-yellow-200",
+    rescheduled: "bg-blue-50 text-blue-700 border-blue-200",
+    cancelled: "bg-red-50 text-red-700 border-red-200",
+    no_show: "bg-red-50 text-red-700 border-red-200",
     completed: "bg-muted text-muted-foreground border-border",
   };
 
   return (
-    <Badge variant="outline" className={styles[status] || ""}>
+    <Badge variant="outline" className={`font-mono text-xs uppercase tracking-wide ${styles[status] || ""}`}>
       {status.replace("_", " ")}
     </Badge>
   );
@@ -76,73 +73,67 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
+      {/* Page Header — Crosspoint eyebrow style */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
-        <p className="text-muted-foreground">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-2">
+          /// Today&apos;s Overview
+        </p>
+        <h2 className="text-3xl font-normal tracking-tight text-foreground">
+          Dashboard
+        </h2>
+        <p className="text-muted-foreground mt-1">
           Today&apos;s appointments at a glance.
         </p>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+      {/* Stats Bar — Crosspoint-style teal bar */}
+      <div className="bg-[#004940] rounded-xl p-6">
+        <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
+          <div className="text-center">
+            <p className="text-3xl font-light text-white font-sans">
+              {loading ? <Skeleton className="h-9 w-16 mx-auto bg-white/20" /> : total}
+            </p>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-white/50 mt-1">
               Total Today
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold font-mono">
-              {loading ? <Skeleton className="h-9 w-12" /> : total}
             </p>
-          </CardContent>
-        </Card>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-green-400">
+          <div className="text-center">
+            <p className="text-3xl font-light text-[#D6EDD3] font-sans">
+              {loading ? <Skeleton className="h-9 w-16 mx-auto bg-white/20" /> : confirmed}
+            </p>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-white/50 mt-1">
               Confirmed
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold font-mono text-green-400">
-              {loading ? <Skeleton className="h-9 w-12" /> : confirmed}
             </p>
-          </CardContent>
-        </Card>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-yellow-400">
+          <div className="text-center">
+            <p className="text-3xl font-light text-yellow-300 font-sans">
+              {loading ? <Skeleton className="h-9 w-16 mx-auto bg-white/20" /> : pending}
+            </p>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-white/50 mt-1">
               Pending
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold font-mono text-yellow-400">
-              {loading ? <Skeleton className="h-9 w-12" /> : pending}
             </p>
-          </CardContent>
-        </Card>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-red-400">
-              No-Shows
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold font-mono text-red-400">
-              {loading ? <Skeleton className="h-9 w-12" /> : noShows}
+          <div className="text-center">
+            <p className="text-3xl font-light text-red-300 font-sans">
+              {loading ? <Skeleton className="h-9 w-16 mx-auto bg-white/20" /> : noShows}
             </p>
-          </CardContent>
-        </Card>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-white/50 mt-1">
+              No-Shows
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Today's Appointments Table */}
-      <Card>
+      <Card className="border border-border/50 shadow-sm">
         <CardHeader>
-          <CardTitle>Today&apos;s Schedule</CardTitle>
+          <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-1">
+            /// Schedule
+          </p>
+          <CardTitle className="text-xl font-normal">Today&apos;s Appointments</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -152,7 +143,7 @@ export default function DashboardPage() {
               ))}
             </div>
           ) : error ? (
-            <p className="text-sm text-red-400 py-4">
+            <p className="text-sm text-destructive py-4">
               Could not load appointments: {error}
             </p>
           ) : appointments.length === 0 ? (
@@ -163,16 +154,16 @@ export default function DashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Time</TableHead>
-                  <TableHead>Patient</TableHead>
-                  <TableHead>Contact</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Notes</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Time</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Patient</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Contact</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Status</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Notes</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {appointments.map((apt) => (
-                  <TableRow key={apt.id}>
+                  <TableRow key={apt.id} className="border-b border-border/30">
                     <TableCell className="font-mono text-sm">
                       {formatTime(apt.datetime)}
                     </TableCell>

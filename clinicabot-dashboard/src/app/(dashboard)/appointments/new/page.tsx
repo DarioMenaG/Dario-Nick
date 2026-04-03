@@ -3,12 +3,10 @@
 /**
  * New Appointment Page — Form to create a new appointment.
  *
- * The clinic staff fills in:
- * 1. Select a patient (from existing list) OR create a new one
- * 2. Pick a date and time
- * 3. Add optional notes
- *
- * On submit, it calls our backend API to create the appointment.
+ * Redesigned with Crosspoint visual language:
+ * - Pill-shaped buttons
+ * - Teal accents and eyebrow labels
+ * - Clean card styling
  */
 
 import { useEffect, useState } from "react";
@@ -24,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import {
   listPatients,
   createPatient,
@@ -111,23 +108,29 @@ export default function NewAppointmentPage() {
   return (
     <div className="space-y-8 max-w-2xl">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">New Appointment</h2>
-        <p className="text-muted-foreground">
+        <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-2">
+          /// New Record
+        </p>
+        <h2 className="text-3xl font-normal tracking-tight">New Appointment</h2>
+        <p className="text-muted-foreground mt-1">
           Schedule a new appointment for a patient.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Patient Selection */}
-        <Card>
+        <Card className="border border-border/50 shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg">Patient</CardTitle>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-1">
+              /// 01/02
+            </p>
+            <CardTitle className="text-lg font-normal">Patient</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {!showNewPatient ? (
               <>
                 <div className="space-y-2">
-                  <Label>Select Existing Patient</Label>
+                  <Label className="font-mono text-xs uppercase tracking-wide">Select Existing Patient</Label>
                   <Select
                     value={selectedPatientId}
                     onValueChange={(v) => setSelectedPatientId(v ?? "")}
@@ -151,20 +154,19 @@ export default function NewAppointmentPage() {
                     </SelectContent>
                   </Select>
                 </div>
-                <Button
+                <button
                   type="button"
-                  variant="outline"
-                  size="sm"
                   onClick={() => setShowNewPatient(true)}
+                  className="rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-wide border border-[#004940]/30 text-[#004940] hover:bg-[#D6EDD3] transition-colors"
                 >
                   + Create New Patient
-                </Button>
+                </button>
               </>
             ) : (
               <>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Name *</Label>
+                    <Label className="font-mono text-xs uppercase tracking-wide">Name *</Label>
                     <Input
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
@@ -173,7 +175,7 @@ export default function NewAppointmentPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Language</Label>
+                    <Label className="font-mono text-xs uppercase tracking-wide">Language</Label>
                     <Select value={newLanguage} onValueChange={(v) => setNewLanguage(v ?? "en")}>
                       <SelectTrigger>
                         <SelectValue />
@@ -188,7 +190,7 @@ export default function NewAppointmentPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Phone (WhatsApp)</Label>
+                    <Label className="font-mono text-xs uppercase tracking-wide">Phone (WhatsApp)</Label>
                     <Input
                       value={newPhone}
                       onChange={(e) => setNewPhone(e.target.value)}
@@ -196,7 +198,7 @@ export default function NewAppointmentPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Email</Label>
+                    <Label className="font-mono text-xs uppercase tracking-wide">Email</Label>
                     <Input
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
@@ -207,7 +209,7 @@ export default function NewAppointmentPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Contact Preference</Label>
+                  <Label className="font-mono text-xs uppercase tracking-wide">Contact Preference</Label>
                   <Select
                     value={newPreference}
                     onValueChange={(v) => setNewPreference(v ?? "both")}
@@ -225,30 +227,33 @@ export default function NewAppointmentPage() {
                   </Select>
                 </div>
 
-                <Button
+                <button
                   type="button"
-                  variant="outline"
-                  size="sm"
                   onClick={() => setShowNewPatient(false)}
+                  className="rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-wide border border-border text-muted-foreground hover:border-[#004940]/40 hover:text-[#004940] transition-colors"
                 >
                   Use Existing Patient Instead
-                </Button>
+                </button>
               </>
             )}
           </CardContent>
         </Card>
 
-        <Separator />
+        {/* Divider with Crosspoint style */}
+        <div className="border-t border-border/50" />
 
         {/* Appointment Details */}
-        <Card>
+        <Card className="border border-border/50 shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg">Appointment Details</CardTitle>
+            <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-1">
+              /// 02/02
+            </p>
+            <CardTitle className="text-lg font-normal">Appointment Details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Date *</Label>
+                <Label className="font-mono text-xs uppercase tracking-wide">Date *</Label>
                 <Input
                   type="date"
                   value={date}
@@ -257,7 +262,7 @@ export default function NewAppointmentPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Time *</Label>
+                <Label className="font-mono text-xs uppercase tracking-wide">Time *</Label>
                 <Input
                   type="time"
                   value={time}
@@ -267,7 +272,7 @@ export default function NewAppointmentPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Notes (optional)</Label>
+              <Label className="font-mono text-xs uppercase tracking-wide">Notes (optional)</Label>
               <Input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -279,17 +284,18 @@ export default function NewAppointmentPage() {
 
         {/* Error / Submit */}
         {error && (
-          <p className="text-sm text-red-400">Error: {error}</p>
+          <p className="text-sm text-destructive font-mono">Error: {error}</p>
         )}
 
         <div className="flex gap-4">
-          <Button type="submit" disabled={submitting}>
+          <Button type="submit" disabled={submitting} className="rounded-full font-mono uppercase tracking-wide px-6">
             {submitting ? "Creating..." : "Create Appointment"}
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => router.push("/appointments")}
+            className="rounded-full font-mono uppercase tracking-wide px-6"
           >
             Cancel
           </Button>

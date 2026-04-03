@@ -3,9 +3,10 @@
 /**
  * Appointments Page — Shows all appointments (past and future).
  *
- * This page displays a full table of all appointments for the clinic,
- * with filters by status. It's the "master list" — whereas the dashboard
- * only shows today.
+ * Redesigned with Crosspoint visual language:
+ * - Pill-shaped filter buttons
+ * - Teal accents and eyebrow labels
+ * - Clean table styling
  */
 
 import { useEffect, useState } from "react";
@@ -28,16 +29,16 @@ const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    confirmed: "bg-green-600/20 text-green-400 border-green-600/30",
-    scheduled: "bg-yellow-600/20 text-yellow-400 border-yellow-600/30",
-    rescheduled: "bg-blue-600/20 text-blue-400 border-blue-600/30",
-    cancelled: "bg-red-600/20 text-red-400 border-red-600/30",
-    no_show: "bg-red-600/20 text-red-400 border-red-600/30",
+    confirmed: "bg-[#D6EDD3] text-[#004940] border-[#004940]/20",
+    scheduled: "bg-yellow-50 text-yellow-700 border-yellow-200",
+    rescheduled: "bg-blue-50 text-blue-700 border-blue-200",
+    cancelled: "bg-red-50 text-red-700 border-red-200",
+    no_show: "bg-red-50 text-red-700 border-red-200",
     completed: "bg-muted text-muted-foreground border-border",
   };
 
   return (
-    <Badge variant="outline" className={styles[status] || ""}>
+    <Badge variant="outline" className={`font-mono text-xs uppercase tracking-wide ${styles[status] || ""}`}>
       {status.replace("_", " ")}
     </Badge>
   );
@@ -79,33 +80,41 @@ export default function AppointmentsPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">Appointments</h2>
-          <p className="text-muted-foreground">
+          <p className="text-xs font-mono font-semibold uppercase tracking-[1.44px] text-[#004940] mb-2">
+            /// All Records
+          </p>
+          <h2 className="text-3xl font-normal tracking-tight">Appointments</h2>
+          <p className="text-muted-foreground mt-1">
             All appointments for your clinic.
           </p>
         </div>
         <Link href="/appointments/new">
-          <Button>+ New Appointment</Button>
+          <Button className="rounded-full font-mono uppercase tracking-wide text-sm px-6">
+            + New Appointment
+          </Button>
         </Link>
       </div>
 
-      {/* Status Filters */}
+      {/* Status Filters — pill-shaped, Crosspoint style */}
       <div className="flex gap-2 flex-wrap">
         {statuses.map((s) => (
-          <Button
+          <button
             key={s}
-            variant={statusFilter === s ? "default" : "outline"}
-            size="sm"
             onClick={() => setStatusFilter(s)}
+            className={`rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-wide transition-all duration-200 border ${
+              statusFilter === s
+                ? "bg-[#004940] text-white border-[#004940]"
+                : "bg-transparent text-foreground border-border hover:border-[#004940]/40 hover:text-[#004940]"
+            }`}
           >
             {s === "all" ? "All" : s.replace("_", " ")}
-          </Button>
+          </button>
         ))}
       </div>
 
-      <Card>
+      <Card className="border border-border/50 shadow-sm">
         <CardHeader>
-          <CardTitle>
+          <CardTitle className="text-xl font-normal capitalize">
             {statusFilter === "all" ? "All" : statusFilter.replace("_", " ")}{" "}
             Appointments ({filtered.length})
           </CardTitle>
@@ -118,7 +127,7 @@ export default function AppointmentsPage() {
               ))}
             </div>
           ) : error ? (
-            <p className="text-sm text-red-400 py-4">
+            <p className="text-sm text-destructive py-4">
               Could not load appointments: {error}
             </p>
           ) : filtered.length === 0 ? (
@@ -129,17 +138,17 @@ export default function AppointmentsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Date & Time</TableHead>
-                  <TableHead>Patient</TableHead>
-                  <TableHead>Contact</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Reminders</TableHead>
-                  <TableHead>Notes</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Date & Time</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Patient</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Contact</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Status</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Reminders</TableHead>
+                  <TableHead className="font-mono uppercase text-xs tracking-wide">Notes</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filtered.map((apt) => (
-                  <TableRow key={apt.id}>
+                  <TableRow key={apt.id} className="border-b border-border/30">
                     <TableCell className="font-mono text-sm">
                       {formatDateTime(apt.datetime)}
                     </TableCell>
@@ -154,12 +163,12 @@ export default function AppointmentsPage() {
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground space-x-1">
                       {apt.reminder_24h_sent && (
-                        <Badge variant="outline" className="text-xs">
+                        <Badge variant="outline" className="text-xs font-mono">
                           24h sent
                         </Badge>
                       )}
                       {apt.reminder_2h_sent && (
-                        <Badge variant="outline" className="text-xs">
+                        <Badge variant="outline" className="text-xs font-mono">
                           2h sent
                         </Badge>
                       )}
