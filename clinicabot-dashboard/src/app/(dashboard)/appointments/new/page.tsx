@@ -32,7 +32,7 @@ import {
   type Patient,
 } from "@/lib/api";
 
-const DEMO_CLINIC_ID = "demo";
+const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 
 export default function NewAppointmentPage() {
   const router = useRouter();

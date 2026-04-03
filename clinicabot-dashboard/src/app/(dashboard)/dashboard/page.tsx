@@ -27,7 +27,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getTodaysAppointments, type Appointment } from "@/lib/api";
 
 // TODO: Replace with actual clinic ID from auth
-const DEMO_CLINIC_ID = "demo";
+const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 
 /** Map appointment status to a colored badge */
 function StatusBadge({ status }: { status: string }) {

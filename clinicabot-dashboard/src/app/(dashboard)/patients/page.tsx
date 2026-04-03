@@ -22,7 +22,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { listPatients, type Patient } from "@/lib/api";
 
-const DEMO_CLINIC_ID = "demo";
+const DEMO_CLINIC_ID = "344bae67-1597-4fe3-aff9-3a405040d60c";
 
 function PreferenceBadge({ preference }: { preference: string }) {
   const styles: Record<string, string> = {
